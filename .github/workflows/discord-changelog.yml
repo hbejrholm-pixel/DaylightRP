@@ -1,0 +1,21 @@
+
+name: DaylightRP Discord Changelog
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send changelog to Discord
+        uses: SethCohen/github-releases-to-discord@v1
+        with:
+          webhook_url: ${{ secrets.WEBHOOK_URL }}
+          username: "DaylightRP"
+          color: "16753920"
+          footer_title: "DaylightRP"
+          footer_timestamp: true
+          reduce_headings: true
